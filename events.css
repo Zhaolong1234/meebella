@@ -1,0 +1,339 @@
+.events-main {
+  background: var(--white);
+}
+
+.events-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 0 5%;
+  color: var(--white);
+  background-image: url("./assets/images/events/celebration-3057027_1280-1.jpg");
+  background-position: 0 -107px;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+.events-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.events-hero-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 900px);
+  min-height: 57vh;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.events-hero h1 {
+  margin: 100px 0;
+  padding: 0 5%;
+  color: var(--white);
+  text-align: center;
+  font-family: "Poiret One", sans-serif;
+  font-size: 74px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.events-offers,
+.events-gift {
+  min-height: 75vh;
+}
+
+.events-split-shell {
+  min-height: 75vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.events-copy-column,
+.events-visual-column,
+.events-gallery-column {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.events-copy-column {
+  display: flex;
+  align-items: center;
+}
+
+.events-copy-shell {
+  width: 100%;
+  max-width: 700px;
+  margin: 60px 0;
+  padding: 0 10%;
+}
+
+.events-copy-shell h3 {
+  color: var(--title);
+  font-family: "Poiret One", sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.events-copy-gap {
+  height: 30px;
+}
+
+.events-description {
+  color: var(--body);
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.events-description p {
+  margin-bottom: 20px;
+}
+
+.events-service-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.events-service-list li {
+  position: relative;
+  padding-left: 19px;
+  color: var(--title);
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.events-service-list li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+}
+
+.events-quote-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--white);
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.events-quote-button:hover,
+.events-quote-button:focus-visible {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.events-visual-column {
+  display: flex;
+  background-color: var(--black);
+  background-image: url("./assets/images/events/w-bg-102.jpg");
+  background-position: center center;
+  background-size: cover;
+}
+
+.events-visual-spacer {
+  width: 100%;
+  min-height: 40vh;
+}
+
+.events-gallery-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+}
+
+.events-gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, 1fr);
+  justify-items: center;
+}
+
+.events-gallery > img {
+  width: 89%;
+  height: auto;
+  display: block;
+}
+
+.events-gallery-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+}
+
+.events-gallery-row img:first-child {
+  width: 90%;
+  height: 57%;
+  justify-self: end;
+  object-fit: cover;
+}
+
+.events-gallery-row img:last-child {
+  width: 89%;
+  height: 57%;
+  justify-self: start;
+  object-fit: cover;
+}
+
+.events-carousel-section {
+  position: relative;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.events-carousel {
+  position: relative;
+}
+
+.events-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.events-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.events-carousel-slide {
+  flex: 0 0 20%;
+  scroll-snap-align: start;
+}
+
+.events-carousel-slide img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.events-carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.events-carousel-button svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
+}
+
+.events-carousel-button--prev {
+  left: 12px;
+}
+
+.events-carousel-button--next {
+  right: 12px;
+}
+
+@media (max-width: 1050px) {
+  .events-hero {
+    background-position: 0 0;
+  }
+
+  .events-carousel-slide {
+    flex-basis: 25%;
+  }
+}
+
+@media (max-width: 850px) {
+  .events-hero {
+    padding: 0 2%;
+    background-position: 0 0;
+  }
+
+  .events-hero-shell {
+    min-height: 30vh;
+  }
+
+  .events-hero h1 {
+    margin: 50px 0 41px;
+    font-size: 46px;
+  }
+
+  .events-split-shell {
+    flex-direction: column;
+  }
+
+  .events-copy-column,
+  .events-visual-column,
+  .events-gallery-column {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+
+  .events-copy-shell {
+    padding: 0 5%;
+  }
+
+  .events-gallery {
+    grid-template-rows: 1fr;
+  }
+
+  .events-gallery > img {
+    width: 100%;
+  }
+
+  .events-gallery-row {
+    margin: 0;
+  }
+
+  .events-gallery-row img:first-child {
+    width: 100%;
+    height: 100%;
+  }
+
+  .events-gallery-row img:last-child {
+    width: 98%;
+    height: 100%;
+  }
+
+  .events-carousel-slide {
+    flex-basis: 50%;
+  }
+}
