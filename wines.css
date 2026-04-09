@@ -31,18 +31,6 @@
   justify-content: center;
 }
 
-.wines-hero h1 {
-  margin: 100px 0;
-  padding: 0 5%;
-  color: var(--white);
-  text-align: center;
-  font-family: "Poiret One", sans-serif;
-  font-size: 74px;
-  font-weight: 600;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .wine-product {
   padding: 0 20px;
 }
@@ -185,10 +173,6 @@
     background-position: 0 0;
   }
 
-  .wines-hero h1 {
-    font-size: 54px;
-  }
-
   .wine-copy-shell h3 {
     font-size: 38px;
   }
@@ -202,11 +186,6 @@
 
   .wines-hero-shell {
     min-height: 30vh;
-  }
-
-  .wines-hero h1 {
-    margin: 0;
-    font-size: 46px;
   }
 
   .wine-product-shell {

@@ -46,7 +46,6 @@ a {
   text-decoration: none;
 }
 
-h1,
 h2,
 h3,
 h4,
@@ -190,25 +189,29 @@ ul {
   background: var(--black);
 }
 
-.hero-slides,
-.hero-overlay {
+.hero-slides {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .hero-overlay {
-  background: rgba(0, 0, 0, 0.4);
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.34);
   z-index: 1;
 }
 
 .hero-slide {
   position: absolute;
   inset: 0;
+  background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
   opacity: 0;
-  transform: scale(1.14);
+  transform: scale(1.1);
   animation: hero-slideshow 25s linear infinite;
+  will-change: opacity, transform;
 }
 
 .hero-slide-1 {
@@ -239,29 +242,30 @@ ul {
 @keyframes hero-slideshow {
   0% {
     opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
 
   4%,
   20% {
     opacity: 1;
-    transform: scale(1.18);
+    transform: scale(1.14);
   }
 
   24%,
   100% {
     opacity: 0;
-    transform: scale(1.24);
+    transform: scale(1.18);
   }
 }
 
 .hero-shell {
   position: relative;
   z-index: 2;
-  width: calc(100% - 80px);
+  width: min(100%, 1680px);
   max-width: 1920px;
   min-height: 100vh;
   margin: 0 auto;
+  padding: 122px 40px 72px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,41 +276,43 @@ ul {
   display: grid;
   justify-items: center;
   width: 100%;
+  max-width: 1500px;
 }
 
 .hero-logo {
-  width: 190px;
-  padding: 0;
-  margin-bottom: 46px;
+  width: clamp(150px, 10vw, 205px);
+  padding: 20px;
+  margin-bottom: 12px;
 }
 
 .hero h1 {
-  width: auto;
-  max-width: none;
+  margin: 0;
   color: var(--white);
   font-family: "Poiret One", sans-serif;
-  font-size: clamp(74px, 8.7vw, 146px);
-  font-weight: 600;
-  line-height: 0.92;
-  white-space: nowrap;
+  font-size: 85px;
+  font-weight: 400;
+  line-height: 1;
   text-transform: uppercase;
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 0 0.1px rgba(255, 255, 255, 0.9);
 }
 
 .hero-subtitle {
-  margin: 54px 0 42px;
+  margin: 24px 0 17px;
   color: var(--white);
-  font-size: clamp(22px, 2.2vw, 44px);
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 26px;
   line-height: 1;
-  letter-spacing: 7px;
+  letter-spacing: 4px;
   text-transform: uppercase;
 }
 
 .hero-meta {
   color: var(--white);
-  font-size: clamp(14px, 1.1vw, 22px);
+  font-size: 13px;
   line-height: 1;
-  letter-spacing: 8px;
-  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-transform: lowercase;
 }
 
 .brand-intro,
@@ -322,16 +328,33 @@ ul {
 }
 
 .products-section {
-  padding: clamp(180px, 21vw, 310px) 0 clamp(100px, 12vw, 180px);
-  background: center center / cover no-repeat url("./assets/images/w-bg003.jpg");
+  position: relative;
+  padding: 0 5%;
+  background: center 68% / cover no-repeat url("./assets/images/w-bg003.jpg");
+  transition: background 0.3s ease, border 0.3s ease, border-radius 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .section-overlay {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.brand-intro > .section-overlay {
   background: rgba(0, 0, 0, 0.4);
 }
 
+.products-section > .section-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  transition: background 0.6s ease, opacity 0.6s ease;
+}
+
+.products-section:hover > .section-overlay {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Home Brand Intro Text: start */
 .brand-intro-shell {
   position: relative;
   z-index: 1;
@@ -349,37 +372,42 @@ ul {
 }
 
 .brand-intro-copy {
-  width: 100%;
-  max-width: 1040px;
+  width: 60%;
+  max-width: 60%;
   margin: 0 auto;
   color: var(--white);
-  text-align: left;
-  font-family: "IM Fell DW Pica", "Baskerville", "Times New Roman", serif;
-  font-size: clamp(17px, 1.12vw, 23px);
+  text-align: justify;
+  font-family: "Elsie", sans-serif;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 2.4;
-  letter-spacing: 0.01em;
-  word-spacing: 0.02em;
+  line-height: 2.5em;
+  letter-spacing: 0.5px;
+  word-spacing: 0.3em;
 }
 
-.brand-intro-copy p + p {
-  margin-top: 56px;
+.brand-intro-copy p {
+  margin-bottom: 20px;
+}
+
+.brand-intro-copy p:last-child {
+  margin-bottom: 0;
 }
 
 .brand-intro-signoff {
-  width: 100%;
-  max-width: 1040px;
+  width: 60%;
+  max-width: 60%;
   margin-inline: auto;
-  margin-top: auto;
-  padding-top: 40px;
+  margin-top: 50px;
+  padding-top: 0;
   color: var(--white);
-  text-align: right;
-  font-family: "IM Fell DW Pica", "Baskerville", "Times New Roman", serif;
-  font-size: clamp(17px, 1.02vw, 21px);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0.012em;
+  text-align: end;
+  font-family: "Elsie", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.9em;
+  letter-spacing: 0.2px;
 }
+/* Home Brand Intro Text: end */
 
 .split-links {
   display: grid;
@@ -405,24 +433,14 @@ ul {
 }
 
 .split-card::before {
-  background-position: center center;
-  background-size: cover;
-  transition: transform 0.6s ease;
+  background-position: center 65%;
+  background-size: 120%;
+  transition: none;
 }
 
 .split-card::after {
-  background: rgba(0, 0, 0, 0.4);
-  transition: background-color 0.6s ease;
-}
-
-.split-card:hover::before,
-.split-card:focus-visible::before {
-  transform: scale(1.04);
-}
-
-.split-card:hover::after,
-.split-card:focus-visible::after {
-  background: rgba(0, 0, 0, 0.25);
+  background: transparent;
+  transition: none;
 }
 
 .split-card-about::before {
@@ -526,18 +544,27 @@ ul {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 75vh;
 }
 
 .products-column {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 75vh;
   padding: 0 20px;
+  background-color: transparent;
   transition: background-color 0.3s ease;
 }
 
+.products-column > * {
+  position: relative;
+  z-index: 1;
+}
+
 .products-column:hover {
-  background: rgba(0, 0, 0, 0.36);
+  background-color: rgba(0, 0, 0, 0.36);
 }
 
 .products-panel {
@@ -580,147 +607,6 @@ ul {
 .primary-button:focus-visible {
   background: var(--gold);
   color: var(--white);
-}
-
-.page-hero {
-  position: relative;
-  min-height: 72vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 140px 0 80px;
-  background-position: center center;
-  background-size: cover;
-  text-align: center;
-}
-
-.page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.42);
-}
-
-.page-hero-shell {
-  position: relative;
-  z-index: 1;
-  width: min(calc(100% - 80px), 760px);
-}
-
-.page-hero h1 {
-  color: var(--white);
-  font-family: "Poiret One", sans-serif;
-  font-size: clamp(56px, 8vw, 108px);
-  font-weight: 600;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.page-hero p {
-  margin-top: 18px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: clamp(18px, 1.8vw, 24px);
-  line-height: 1.6;
-}
-
-.page-hero--contact {
-  background-image: url("./assets/images/w-bg-101.jpg");
-}
-
-.page-hero--wines {
-  background-image: url("./assets/images/P46.jpg");
-}
-
-.page-hero--events {
-  background-image: url("./assets/images/w032.jpg");
-}
-
-.page-hero--terms {
-  background-image: url("./assets/images/w-bg006.jpg");
-}
-
-.info-section {
-  padding: 110px 5%;
-  background: linear-gradient(180deg, #f7f4ec 0%, #ffffff 100%);
-}
-
-.info-shell {
-  max-width: var(--container-boxed);
-  margin: 0 auto;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.info-card {
-  padding: clamp(28px, 4vw, 40px);
-  background: var(--white);
-  border: 1px solid rgba(115, 86, 17, 0.12);
-  box-shadow: 0 24px 70px rgba(24, 24, 24, 0.08);
-}
-
-.info-card--full {
-  grid-column: 1 / -1;
-}
-
-.info-card h2 {
-  color: var(--title);
-  font-family: "Poiret One", sans-serif;
-  font-size: clamp(30px, 4vw, 42px);
-  font-weight: 600;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.info-card h2 + p,
-.info-card h2 + .info-list,
-.info-card h2 + .info-actions {
-  margin-top: 20px;
-}
-
-.info-card p + p {
-  margin-top: 16px;
-}
-
-.info-list {
-  display: grid;
-  gap: 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.info-list strong {
-  display: block;
-  color: var(--title);
-  font-weight: 600;
-}
-
-.info-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.text-link {
-  color: var(--gold);
-  font-size: 14px;
-  line-height: 1;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.text-link:hover,
-.text-link:focus-visible {
-  color: var(--title);
-}
-
-.info-card[id],
-.about-gallery[id] {
-  scroll-margin-top: 110px;
 }
 
 .site-footer {
@@ -847,30 +733,35 @@ ul {
     min-height: 50vh;
   }
 
+  .hero-shell {
+    padding: 112px 40px 68px;
+  }
+
   .hero-logo {
-    width: 110px;
+    width: 88px;
     padding: 0;
-    margin-bottom: 28px;
+    margin-bottom: 18px;
   }
 
   .hero h1 {
-    font-size: clamp(56px, 9vw, 84px);
+    font-size: 50px;
   }
 
+
   .hero-subtitle {
-    margin: 28px 0 20px;
-    font-size: 22px;
-    letter-spacing: 5px;
+    margin: 18px 0 12px;
+    font-size: 16px;
+    letter-spacing: 3px;
   }
 
   .hero-meta {
-    font-size: 13px;
-    letter-spacing: 6px;
+    font-size: 10px;
+    letter-spacing: 4px;
   }
 
+  /* Home Brand Intro Text: tablet */
   .brand-intro-copy {
-    font-size: 17px;
-    line-height: 2.1;
+    font-size: 20px;
   }
 
   .story-grid {
@@ -938,59 +829,42 @@ ul {
 
   .hero-shell {
     min-height: 90vh;
+    padding: 96px 0 54px;
   }
 
   .hero-logo {
-    width: 60px;
-    margin-bottom: 18px;
+    width: 62px;
+    padding: 0;
+    margin-bottom: 15px;
   }
 
   .hero h1 {
-    width: min(100%, 620px);
-    max-width: 100%;
+    width: min(100%, 305px);
+    max-width: 305px;
     font-size: 34px;
-    line-height: 0.94;
-    white-space: normal;
+    line-height: 1;
   }
 
+
   .hero-subtitle {
-    margin: 18px 0 12px;
+    margin: 12px 0 7px;
     font-size: 14px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
   }
 
   .hero-meta {
     font-size: 8px;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
+  }
+
+  /* Home Brand Intro Text: mobile */
+  .products-section {
+    padding: 21% 0 12%;
+    background-position: center 64%;
   }
 
   .brand-intro {
     padding: 80px 0;
-  }
-
-  .page-hero {
-    min-height: 60vh;
-    padding: 130px 0 60px;
-  }
-
-  .page-hero-shell {
-    width: calc(100% - 40px);
-  }
-
-  .page-hero h1 {
-    font-size: 48px;
-  }
-
-  .page-hero p {
-    font-size: 17px;
-  }
-
-  .info-section {
-    padding: 80px 5%;
-  }
-
-  .info-grid {
-    grid-template-columns: 1fr;
   }
 
   .brand-intro-shell {
@@ -999,14 +873,7 @@ ul {
   }
 
   .brand-intro-copy {
-    font-size: 13px;
-    line-height: 2.15;
-    letter-spacing: 0.012em;
-    word-spacing: 0.02em;
-  }
-
-  .brand-intro-copy p + p {
-    margin-top: 28px;
+    font-size: 17px;
   }
 
   .brand-intro-signoff {
