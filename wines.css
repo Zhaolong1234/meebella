@@ -162,6 +162,7 @@
 
 .wine-image-panel--shiraz {
   background-image: url("./assets/images/wines/P21.png");
+  background-size: 85% auto;
 }
 
 .wine-image-panel--juice {

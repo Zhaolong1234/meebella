@@ -10,16 +10,25 @@ body.about-page {
   position: relative;
   overflow: hidden;
   min-height: 50vh;
+  padding: 0 5%;
   color: var(--white);
   background:
     url("./assets/images/about/P6-scaled.jpg") 0 -107px / 100% auto no-repeat,
     var(--black);
 }
 
+.about-hero > .section-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 1;
+  pointer-events: none;
+}
+
 .about-hero-shell {
   position: relative;
   z-index: 1;
-  width: min(calc(100% - 80px), 974px);
+  width: min(100%, 974px);
   min-height: 50vh;
   margin: 0 auto;
   display: flex;
@@ -27,6 +36,17 @@ body.about-page {
   justify-content: center;
   padding: 100px 0;
   text-align: center;
+}
+
+.about-hero h1 {
+  margin: 0;
+  color: var(--white);
+  font-family: "Poiret One", sans-serif;
+  font-size: 74px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 
 .about-video {
@@ -115,6 +135,26 @@ body.about-page {
   min-height: 75vh;
 }
 
+.about-section-hq {
+  margin-top: 30px;
+  padding: 0 50px;
+}
+
+.about-section-hq .about-section-grid {
+  grid-template-columns: 49.901% 50.099%;
+  align-items: center;
+  min-height: 75vh;
+}
+
+.about-section-hq .about-copy-pad {
+  margin: 60px 0;
+  padding: 0 10%;
+}
+
+.about-section-hq .about-copy-inner {
+  max-width: 700px;
+}
+
 .about-panel {
   background: var(--white);
 }
@@ -135,13 +175,26 @@ body.about-page {
 .about-copy h3,
 .about-hidden-shell h2,
 .about-hidden-card h3 {
-  color: var(--title);
+  color: #0b1f3a;
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  text-transform: none;
+}
+
+/* About page footer Visit/Contact heading override: start */
+.about-page .footer-column h3 {
+  color: var(--white);
   font-family: "Poiret One", sans-serif;
-  font-size: 42px;
+  font-size: 30px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
   text-transform: uppercase;
 }
+/* About page footer Visit/Contact heading override: end */
 
 .about-hidden-card h5 {
   margin: 0 0 12px;
@@ -181,31 +234,35 @@ body.about-page {
 .about-collage-hq {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 36px;
   padding-top: 40px;
 }
 
 .about-collage-hq > img {
-  width: 68%;
+  width: 72%;
+  height: auto;
+  display: block;
 }
 
 .about-collage-hq-bottom {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 72%;
+  padding: 0;
 }
 
-.about-collage-end {
-  display: flex;
-  justify-content: flex-end;
-}
-
+.about-collage-end,
 .about-collage-start {
-  display: flex;
-  justify-content: flex-start;
+  text-align: unset;
 }
 
 .about-collage-end img,
 .about-collage-start img {
-  width: 69%;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .about-collage-china {
@@ -214,10 +271,20 @@ body.about-page {
   grid-template-rows: repeat(3, auto);
 }
 
+.about-section-china .about-visual {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-section-china .about-collage-china {
+  width: 100%;
+  justify-items: center;
+  transform: translateX(-30px);
+}
+
 .about-collage-china img {
   width: 55%;
 }
-
 .about-collage-brand {
   display: grid;
   grid-template-columns: 1fr;
@@ -230,9 +297,10 @@ body.about-page {
 }
 
 .about-collage-brand img:last-child {
-  width: 45%;
-  height: 35%;
+  width: 65%;
+  height: 85%;
   object-fit: cover;
+  transform: translateX(40px);
 }
 
 .about-fact-list {
@@ -267,6 +335,7 @@ body.about-page {
 .about-collage-vineyard {
   display: grid;
   grid-template-columns: 1fr;
+  transform: translateX(50px);
 }
 
 .about-collage-vineyard img {
@@ -365,6 +434,10 @@ body.about-page {
     background-position: 0 0;
   }
 
+  .about-hero h1 {
+    font-size: 54px;
+  }
+
   .about-section {
     padding: 0;
   }
@@ -373,13 +446,25 @@ body.about-page {
     grid-template-columns: 1fr 1fr;
   }
 
+  .about-section-hq .about-section-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .about-copy-pad,
   .about-copy-pad-vineyard {
     padding: 0;
   }
 
+  .about-section-hq .about-copy-pad {
+    padding: 0;
+  }
+
   .about-collage-hq {
     padding-top: 0;
+  }
+
+  .about-section-china .about-collage-china {
+    transform: none;
   }
 
   .about-collage-hq > img,
@@ -403,6 +488,10 @@ body.about-page {
     grid-template-columns: 1fr;
   }
 
+  .about-collage-vineyard {
+    transform: none;
+  }
+
   .about-gallery-scroller {
     grid-auto-columns: calc((100% - 56px) / 5);
   }
@@ -415,7 +504,16 @@ body.about-page {
     padding: 94px 0;
   }
 
+  .about-hero h1 {
+    font-size: 46px;
+  }
+
   .about-section-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .about-section-hq .about-section-grid {
     grid-template-columns: 1fr;
     min-height: 0;
   }
@@ -426,6 +524,11 @@ body.about-page {
 
   .about-copy-pad,
   .about-copy-pad-vineyard {
+    margin: 60px 0;
+    padding: 0 5%;
+  }
+
+  .about-section-hq .about-copy-pad {
     margin: 60px 0;
     padding: 0 5%;
   }
